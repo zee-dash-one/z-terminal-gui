@@ -1,0 +1,5 @@
+# /etc/default/ttyd (modo servidor). Troque USUARIO e GRUPO.
+# GRUPO precisa ser um grupo do USUARIO cujo gid o nginx consiga usar para abrir o socket
+# (nginx em container: o gid do usuário nginx de dentro do container, normalmente 101).
+# -O recusa WebSocket vindo de outro site. Não use -c aqui: a senha fica no nginx.
+TTYD_OPTIONS='-i /run/ttyd/ttyd.sock -U USUARIO:GRUPO -b /terminal -W -O /usr/local/bin/zterm-session'

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="p1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#030b05">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="z-term">
+  <meta name="referrer" content="same-origin">
+  <title>z-term</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preload" href="vendor/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="status" aria-label="Barra de status">
+      <button class="btn nf" type="button" id="btn-left" data-act="drawer-left" aria-controls="drawer-left" aria-expanded="false" title="Macros A">M1</button>
+      <span id="conn" data-state="connecting" role="status" aria-live="polite"><i class="led" aria-hidden="true"></i><span id="conn-text">CONECTANDO</span></span>
+      <span id="title" aria-hidden="true"></span>
+      <button class="btn nf" type="button" data-act="font-dec" title="Diminuir fonte" aria-label="Diminuir fonte">A-</button>
+      <button class="btn nf" type="button" data-act="font-inc" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
+      <button class="btn nf" type="button" data-act="copy" title="Copiar seleção (ou a tela visível)" aria-label="Copiar">CPY</button>
+      <button class="btn nf" type="button" data-act="paste" title="Colar da área de transferência" aria-label="Colar">PST</button>
+      <button class="btn nf" type="button" id="btn-right" data-act="drawer-right" aria-controls="drawer-right" aria-expanded="false" title="Macros B e configuração">M2</button>
+    </header>
+
+    <div id="body">
+      <aside class="drawer left" id="drawer-left" aria-label="Gaveta de macros A"></aside>
+
+      <main id="screen" aria-label="Terminal">
+        <div class="crt">
+          <div class="tube"><div id="term"></div></div>
+          <div class="fx fx-scan" aria-hidden="true"></div>
+          <div class="fx fx-vig" aria-hidden="true"></div>
+          <div id="toast" role="status" aria-live="polite" hidden></div>
+          <button class="nf" type="button" id="chip" tabindex="-1" aria-live="polite" hidden></button>
+          <div id="banner" hidden>
+            <div class="box">
+              <p id="banner-title"></p>
+              <p id="banner-text"></p>
+              <div class="row">
+                <button class="btn" type="button" id="banner-btn"></button>
+                <a class="btn" id="banner-link" href="../" target="_blank" rel="noopener" hidden>TERMINAL CLÁSSICO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="drawer right" id="drawer-right" aria-label="Gaveta de macros B e configuração"></aside>
+      <div id="backdrop" hidden></div>
+    </div>
+
+    <footer id="keys" aria-label="Teclas do terminal">
+      <div class="pages" id="pages"></div>
+      <button class="k nf" type="button" id="pager" aria-label="Próxima página de teclas">1/3</button>
+    </footer>
+
+    <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="box">
+        <p id="modal-title"></p>
+        <pre id="modal-text"></pre>
+        <div class="row">
+          <button class="btn" type="button" id="modal-cancel">CANCELAR</button>
+          <button class="btn" type="button" id="modal-ok">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <iframe id="auth-frame" title="login" hidden tabindex="-1"></iframe>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <noscript>Esta página precisa de JavaScript.</noscript>
+
+  <script src="config.js"></script>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="vendor/addon-web-links.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

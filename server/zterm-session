@@ -1,0 +1,11 @@
+#!/bin/sh
+# Sessão persistente do terminal web: reconectar volta ao mesmo shell.
+# Usa um servidor tmux próprio (-L zterm) para não mexer no tmux normal do usuário.
+# Em testes, use ZTERM_SOCKET=outro-nome para não cair na sessão real.
+# Sem tmux instalado, abre um shell de login comum (sem persistência).
+if ! command -v tmux >/dev/null 2>&1; then
+  exec "${SHELL:-/bin/bash}" -l
+fi
+CONF="${ZTERM_TMUX_CONF:-$HOME/.config/zterm/tmux.conf}"
+[ -f "$CONF" ] || CONF=/dev/null
+exec tmux -u -L "${ZTERM_SOCKET:-zterm}" -f "$CONF" new-session -A -s "${ZTERM_SESSION:-web}"
