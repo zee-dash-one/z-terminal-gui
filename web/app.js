@@ -792,6 +792,14 @@
         }, 'danger')));
   }
 
+  function showChangePassword() {
+    alert('Para trocar a senha do terminal, execute no servidor:
+
+sudo ZTERM_HTPASSWD=/etc/nginx/auth/terminal.htpasswd ZTERM_USER=admin python3 /caminho/zterm-passwd.py --apply
+
+Substitua /caminho/ pelo caminho real do script zterm-passwd.py.');
+  }
+
   function configPanel() {
     const wrap = el('div', { class: 'config' });
     const choice = (items, current, onPick) => el('div', { class: 'rowb' }, ...Object.entries(items).map(([id, label]) =>
@@ -824,6 +832,11 @@
           if (!(await confirmBox('Restaurar exemplos?', 'Substitui todas as macros das duas gavetas pelos exemplos originais.', 'RESTAURAR', true))) return;
           macros = defaultMacros(); saveMacros(); editing.left = editing.right = null; renderDrawer('left'); renderDrawer('right');
         } })),
+      el("h3", { text: "Senha" }),
+      el("div", { class: "rowb" },
+        el("button", { class: "btn", type: "button", text: "TROCAR SENHA", onclick: showChangePassword })),
+      el("p", { class: "note" }, document.createTextNode("A senha e gerenciada pelo nginx (Basic Auth). Para trocar, rode no servidor:")),
+      el("p", { class: "note", style: "font-family:monospace;font-size:.85em" }, document.createTextNode("sudo ZTERM_HTPASSWD=/etc/nginx/auth/terminal.htpasswd ZTERM_USER=admin python3 /caminho/zterm-passwd.py --apply")),
       el('p', { class: 'note' }, document.createTextNode('Macros com reboot, shutdown, docker stop/restart/kill/rm, compose down, systemctl restart/stop ou rm -rf pedem confirmação.'),
         CLASSIC_URL ? document.createTextNode(' Terminal clássico: ') : null,
         CLASSIC_URL ? el('a', { href: CLASSIC_URL, target: '_blank', rel: 'noopener', text: BASE_URL.pathname }) : null));
