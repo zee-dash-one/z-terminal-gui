@@ -792,14 +792,18 @@
         }, 'danger')));
   }
 
-  function showChangePassword() {
-    alert('Para trocar a senha do terminal, execute no servidor:
-
-sudo ZTERM_HTPASSWD=/etc/nginx/auth/terminal.htpasswd ZTERM_USER=admin python3 /caminho/zterm-passwd.py --apply
-
-Substitua /caminho/ pelo caminho real do script zterm-passwd.py.');
+function showChangePassword() {
+    const msg = 'Para trocar a senha do terminal, execute no servidor:\n\nsudo ZTERM_HTPASSWD=/etc/nginx/auth/terminal.htpasswd ZTERM_USER=admin python3 /caminho/zterm-passwd.py --apply\n\nSubstitua /caminho/ pelo caminho real do script zterm-passwd.py.';
+    confirmBox('Trocar senha', msg, 'ENTENDI', false).then(() => {});
+  }  function showRecoverPassword() {
+    const subject = encodeURIComponent('z-term: recuperação de senha do terminal');
+    const body = encodeURIComponent(
+      'Olá Hil,\n\nPreciso recuperar a senha de acesso ao terminal web (z-term).\n\nUsuário: admin\nURL: https://z-server-01.mandrill-court.ts.net/terminal/web/\n\nPor favor, gere uma nova senha usando o script zterm-passwd.py no servidor e me envie.\n\n---\nSolicitação automática do painel de configuração do z-term.'
+    );
+    const mailto = 'mailto:hilderney@gmail.com?subject=' + subject + '&body=' + body;
+    window.open(mailto, '_blank');
+    toast('Abrindo cliente de e-mail...');
   }
-
   function configPanel() {
     const wrap = el('div', { class: 'config' });
     const choice = (items, current, onPick) => el('div', { class: 'rowb' }, ...Object.entries(items).map(([id, label]) =>
@@ -832,11 +836,14 @@ Substitua /caminho/ pelo caminho real do script zterm-passwd.py.');
           if (!(await confirmBox('Restaurar exemplos?', 'Substitui todas as macros das duas gavetas pelos exemplos originais.', 'RESTAURAR', true))) return;
           macros = defaultMacros(); saveMacros(); editing.left = editing.right = null; renderDrawer('left'); renderDrawer('right');
         } })),
-      el("h3", { text: "Senha" }),
-      el("div", { class: "rowb" },
-        el("button", { class: "btn", type: "button", text: "TROCAR SENHA", onclick: showChangePassword })),
-      el("p", { class: "note" }, document.createTextNode("A senha e gerenciada pelo nginx (Basic Auth). Para trocar, rode no servidor:")),
-      el("p", { class: "note", style: "font-family:monospace;font-size:.85em" }, document.createTextNode("sudo ZTERM_HTPASSWD=/etc/nginx/auth/terminal.htpasswd ZTERM_USER=admin python3 /caminho/zterm-passwd.py --apply")),
+      el('h3', { text: 'Senha' }),
+      el('div', { class: 'rowb' },
+        el('button', { class: 'btn', type: 'button', text: 'TROCAR SENHA', onclick: showChangePassword }),
+        el('button', { class: 'btn', type: 'button', text: 'RECUPERAR SENHA', onclick: showRecoverPassword })),
+      el('p', { class: 'note' }, document.createTextNode('A senha é gerenciada pelo nginx (Basic Auth).')),
+      el('p', { class: 'note' }, document.createTextNode('Trocar: rode no servidor o script zterm-passwd.py.')),
+      el('p', { class: 'note', style: 'font-family:monospace;font-size:.85em' }, document.createTextNode('sudo ZTERM_HTPASSWD=/etc/nginx/auth/terminal.htpasswd ZTERM_USER=admin python3 /caminho/zterm-passwd.py --apply')),
+      el('p', { class: 'note' }, document.createTextNode('Recuperar: abre seu cliente de e-mail para pedir nova senha ao Hil.')),
       el('p', { class: 'note' }, document.createTextNode('Macros com reboot, shutdown, docker stop/restart/kill/rm, compose down, systemctl restart/stop ou rm -rf pedem confirmação.'),
         CLASSIC_URL ? document.createTextNode(' Terminal clássico: ') : null,
         CLASSIC_URL ? el('a', { href: CLASSIC_URL, target: '_blank', rel: 'noopener', text: BASE_URL.pathname }) : null));
