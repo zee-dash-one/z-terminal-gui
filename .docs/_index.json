@@ -1,0 +1,33 @@
+{
+ "format": "zk-index/1",
+ "generator": "zk 0.1.0",
+ "root": "z-terminal",
+ "docs_dir": ".docs",
+ "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
+ "count": 1,
+ "tokens_total": 94,
+ "tags": {
+  "z-terminal": ["z-terminal"]
+ },
+ "docs": [
+  {
+   "id": "z-terminal",
+   "path": ".docs/INDEX.md",
+   "title": "z-terminal: mapa da documentação",
+   "summary": "Mapa dos documentos do projeto z-terminal.",
+   "kind": "index",
+   "status": "stable",
+   "tags": [
+    "z-terminal"
+   ],
+   "parent": null,
+   "children": [],
+   "updated": "2026-12-07",
+   "bytes": 329,
+   "tokens": 94,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 37, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+   ]
+  }
+ ]
+}
