@@ -61,3 +61,9 @@ A troca de senha depois usa o mesmo comando e não reinicia nada.
 - `ss -ltn` não mostra a porta 7681.
 - `ps aux | grep ttyd` não mostra senha.
 - Abrir a página, rodar um comando, fechar a aba, abrir de novo: o shell é o mesmo.
+
+## Sem senha (z-server-01)
+
+Desde 13/12/2026 o `/terminal/` do z-server-01 não pede senha, a pedido do Hil. Quem abre tem o shell do usuário, com sudo.
+Por isso o nginx só aceita a LAN e os aparelhos do Hil na tailnet, recusa o próprio servidor e recusa WebSocket de outra origem.
+Para religar: descomente `auth_basic` no `nginx.conf` e no `nginx.conf.template` e recarregue o nginx.
